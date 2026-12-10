@@ -68,13 +68,13 @@ export default function Services() {
     <Header />
     <main id="main-content" tabIndex={-1}>
       <JsonLd data={serviceCollectionSchema} />
-      <section className="architecture-hero service-index-hero">
+      <section className="architecture-hero service-index-hero account-service-contrast">
         <div className="container service-index-hero-grid"><div>
           <p className="eyebrow">Philippines service directory</p>
           <h1>Specialized support for a defined workload.</h1>
           <p className="lead">Choose a Filipino support lane built around repeatable tasks and written controls. Each service page explains the role before the staffing intake begins.</p>
           <a className="btn primary" href="/contact-us">Discuss your account workflow</a>
-        </div><figure><img src="/aug19-heroes/client-account-management-source-of-truth-map.webp" width="900" height="600" alt="Team reviewing connected account records and ownership"/><figcaption>Choose a service around the records, handoffs, and decisions your team already uses.</figcaption></figure></div>
+        </div><figure><img src="/service-photography/directory-hero.webp" width="900" height="600" alt="Account team working on records in a shared office"/><figcaption>Choose a service around the records, handoffs, and decisions your team already uses.</figcaption></figure></div>
       </section>
       <section className="section service-index-section">
         <div className="container grouped-account-directory">

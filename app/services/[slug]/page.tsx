@@ -5,6 +5,7 @@ import { services, site } from '../../data';
 import { getServiceDetail, serviceDetails } from '../../service-content';
 import { accountWorkflows } from '../account-workflows';
 import './service-editorial.css';
+import '../directory.css';
 import { seoTitle } from '../../lib/content-contracts';
 
 const base = `https://${String(site.domain).toLowerCase()}`;
@@ -42,7 +43,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     <main id="main-content" tabIndex={-1}>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: service.title, description, url, areaServed: 'Philippines', provider: { '@type': 'Organization', name: site.brand, url: base } }} />
       <JsonLd data={faqSchema} />
-      <section className="service-hero"><div className="container service-detail-hero">
+      <section className="service-hero account-service-contrast"><div className="container service-detail-hero">
         <div><p className="eyebrow">Philippines-based account support</p><h1>{service.title}</h1><p className="lead">{description}</p><a className="btn primary" href="/contact-us">{brief?.cta ?? "Discuss this service"}</a></div>
         <figure><img src={service.heroImage} width="900" height="700" alt={`${service.title} account workflow`} /><figcaption>Document the source, owner, and review point for every recurring task.</figcaption></figure>
       </div></section>
@@ -70,7 +71,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="section"><div className="container service-faq account-service-faq"><p className="eyebrow">Frequently asked questions</p><h2>Planning this service</h2>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
       <section className="container related-services" aria-labelledby="related-services-title"><h2 id="related-services-title">Related account support services</h2><div className="cards">{related.map((item) => item ? <a className="card" href={`/services/${item.slug}`} key={item.slug}><h3>{item.title}</h3><p>{item.desc}</p><strong>Explore service</strong></a> : null)}</div></section>
       {brief ? (
-        <section className="relationship account-service-cta">
+        <section className="relationship account-service-cta account-service-contrast">
           <div className="container">
             <h2>Bring one account and its current workflow.</h2>
             <p>Share the source records and the step where the account owner needs a clearer handoff.</p>
