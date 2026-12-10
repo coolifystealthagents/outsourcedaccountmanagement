@@ -1,16 +1,16 @@
 export const serviceImages: Record<string, string> = {
-  'client-onboarding-coordination': '/aug19-heroes/client-account-management-launch-readiness-review.webp',
-  'account-health-monitoring': '/aug19-heroes/client-account-management-quality-review-cadence.webp',
-  'renewal-administration': '/aug19-heroes/client-account-management-weekly-decision-brief.webp',
-  'customer-qbr-preparation': '/aug19-heroes/client-account-management-source-of-truth-map.webp',
-  'crm-account-maintenance': '/aug19-heroes/client-account-management-intake-source-register.webp',
-  'client-request-routing': '/aug19-heroes/client-account-management-work-queue-ownership.webp',
-  'upsell-opportunity-tracking': '/aug19-heroes/client-account-management-approval-evidence-matrix.webp',
-  'account-reporting': '/aug19-heroes/client-account-management-source-of-truth-map.webp',
-  'contract-milestone-tracking': '/aug19-heroes/client-account-management-change-control-record.webp',
-  'customer-feedback-administration': '/aug19-heroes/client-account-management-exception-queue-triage.webp',
-  'implementation-handoff-support': '/aug19-heroes/client-account-management-handoff-acceptance-log.webp',
-  'escalation-coordination': '/aug19-heroes/client-account-management-escalation-path-design.webp',
+  'client-onboarding-coordination': '/service-photography/client-onboarding-coordination.webp',
+  'account-health-monitoring': '/service-photography/account-health-monitoring.webp',
+  'renewal-administration': '/service-photography/renewal-administration.webp',
+  'customer-qbr-preparation': '/service-photography/customer-qbr-preparation.webp',
+  'crm-account-maintenance': '/service-photography/crm-account-maintenance.webp',
+  'client-request-routing': '/service-photography/client-request-routing.webp',
+  'upsell-opportunity-tracking': '/service-photography/upsell-opportunity-tracking.webp',
+  'account-reporting': '/service-photography/account-reporting.webp',
+  'contract-milestone-tracking': '/service-photography/contract-milestone-tracking.webp',
+  'customer-feedback-administration': '/service-photography/customer-feedback-administration.webp',
+  'implementation-handoff-support': '/service-photography/implementation-handoff-support.webp',
+  'escalation-coordination': '/service-photography/escalation-coordination.webp',
 };
 
 export const researchFallbackImages: Record<string, string> = {

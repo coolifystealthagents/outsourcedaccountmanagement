@@ -1,0 +1,30 @@
+.grouped-account-directory nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  padding-block: 1rem;
+  border-block: 1px solid currentColor;
+}
+
+.grouped-account-directory nav a {
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+
+.grouped-account-directory > section {
+  margin-top: clamp(2.75rem, 6vw, 6rem);
+  scroll-margin-top: 9rem;
+}
+
+.grouped-account-directory > section > h2 {
+  margin-bottom: 1.35rem;
+}
+
+.grouped-account-directory .service-directory {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-auto-flow: dense;
+}
+
+.grouped-account-directory .service-directory h3 {
+  margin-block: .8rem .3rem;
+}

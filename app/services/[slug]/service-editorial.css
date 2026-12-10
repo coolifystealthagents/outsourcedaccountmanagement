@@ -1,0 +1,34 @@
+.account-example {
+  padding-block: clamp(3rem, 7vw, 6rem);
+}
+
+.account-example p {
+  max-width: 73ch;
+}
+
+.account-example h3 {
+  margin-top: 2rem;
+}
+
+.account-example-label {
+  margin-top: .75rem;
+  font-weight: 600;
+}
+
+.account-service-faq > h2,
+.account-service-faq > .eyebrow {
+  text-align: center;
+}
+
+.account-service-faq details {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+.account-service-cta {
+  padding-block: clamp(2.75rem, 6vw, 5rem);
+}
+
+.account-service-cta .btn {
+  white-space: normal;
+}
