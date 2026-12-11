@@ -28,6 +28,9 @@ export const services = [
   { slug: "customer-feedback-administration", title: "Customer Feedback Administration", desc: "Filipino account management specialists can handle customer feedback administration with documented workflows, approval limits, and owner review." },
   { slug: "implementation-handoff-support", title: "Implementation Handoff Support", desc: "Filipino account management specialists can handle implementation handoff support with documented workflows, approval limits, and owner review." },
   { slug: "escalation-coordination", title: "Escalation Coordination", desc: "Filipino account management specialists can handle escalation coordination with documented workflows, approval limits, and owner review." },
+  { slug: "client-account-access-management-virtual-assistant", title: "Client Account Access Support", desc: "Track access requests, approval evidence, provisioning status, and handoff to the authorized system owner." },
+  { slug: "client-account-data-migration-support", title: "CRM Account Data Migration Support", desc: "Prepare and validate account records for an approved CRM migration, with field maps and reconciliations the cutover owner can review." },
+  { slug: "channel-partner-onboarding-services", title: "Channel Partner Onboarding Support", desc: "Coordinate approved outreach, applications, paperwork, portal requests, and enablement milestones for new partners." },
 ] as const;
 
 export const blogPosts = [

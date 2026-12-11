@@ -61,6 +61,7 @@ const accountGroups = [
   { id: 'client-requests', title: 'Client requests and feedback', slugs: ['client-request-routing', 'customer-feedback-administration', 'escalation-coordination'] },
   { id: 'account-records', title: 'Account records and milestones', slugs: ['crm-account-maintenance', 'account-health-monitoring', 'account-reporting', 'contract-milestone-tracking'] },
   { id: 'account-transitions', title: 'Onboarding, reviews, and renewals', slugs: ['client-onboarding-coordination', 'implementation-handoff-support', 'customer-qbr-preparation', 'renewal-administration', 'upsell-opportunity-tracking'] },
+  { id: 'partner-and-system-transitions', title: 'Partner and system transitions', slugs: ['client-account-access-management-virtual-assistant', 'client-account-data-migration-support', 'channel-partner-onboarding-services'] },
 ];
 
 export default function Services() {

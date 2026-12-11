@@ -11,6 +11,9 @@ export const serviceImages: Record<string, string> = {
   'customer-feedback-administration': '/service-photography/customer-feedback-administration.webp',
   'implementation-handoff-support': '/service-photography/implementation-handoff-support.webp',
   'escalation-coordination': '/service-photography/escalation-coordination.webp',
+  'client-account-access-management-virtual-assistant': '/service-photography/client-account-access-management-virtual-assistant.webp',
+  'client-account-data-migration-support': '/service-photography/client-account-data-migration-support.webp',
+  'channel-partner-onboarding-services': '/service-photography/channel-partner-onboarding-services.webp',
 };
 
 export const researchFallbackImages: Record<string, string> = {
