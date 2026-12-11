@@ -37,3 +37,9 @@
 .account-service-contrast .btn.primary:hover {
   background: #85301f;
 }
+
+@media (max-width: 760px) {
+  .grouped-account-directory > section {
+    scroll-margin-top: 11.5rem;
+  }
+}
