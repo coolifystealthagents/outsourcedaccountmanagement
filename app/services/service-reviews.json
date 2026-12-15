@@ -1,0 +1,92 @@
+{
+  "account-health-monitoring": {
+    "heading": "Separate one late reply from a recurring service issue",
+    "example": "A customer reports an unanswered question in the same week as a separate support escalation. Record each occurrence, its date and status, then let the account owner interpret the pattern with the underlying records open.",
+    "question": "Can the tracker mark an account at risk automatically?",
+    "answer": "Use the client’s approved signal rules and flag the evidence for the account owner. Escalation treatment stays with that owner."
+  },
+  "account-reporting": {
+    "heading": "Explain an open item that spans two reporting periods",
+    "example": "An account request was assigned last month and resolved this month. Show both dates and the status at each cutoff. The reviewer can explain the change without double-counting the same request.",
+    "question": "What belongs in a corrected report?",
+    "answer": "Identify the old report version, corrected rows, source date, and any account owner who needs to review the impact."
+  },
+  "channel-partner-onboarding-services": {
+    "heading": "Keep partner training distinct from access provisioning",
+    "example": "A new partner completes product orientation while portal access is still pending. Mark training complete, attach attendance if required, and send the portal request and named approver to the program owner.",
+    "question": "Who can authorize a partner to access shared materials?",
+    "answer": "The program’s designated access owner authorizes it. Administrative support can coordinate the request and track confirmation."
+  },
+  "client-account-access-management-virtual-assistant": {
+    "heading": "Track temporary access through its expiry",
+    "example": "A client asks for a substitute contact to enter the account portal while their usual contact is away. Record the business reason, requested duration, and authorized approver, then track removal using the approved access procedure.",
+    "question": "Who can create or revoke access?",
+    "answer": "Only the designated system owner or authorized operator acts under the client’s permission rules. Support tracks the approved request."
+  },
+  "client-account-data-migration-support": {
+    "heading": "Keep a rejected import row traceable to its old ID",
+    "example": "An import rejects accounts that lack a mapped field. Keep a cross-reference from source IDs to accepted and rejected entries, record the error, and give the migration owner a reviewed list before resubmission.",
+    "question": "How is the migration validated before handoff?",
+    "answer": "Compare source and destination counts, check sample relationships, and have the owner approve any exceptions or unmapped fields."
+  },
+  "client-onboarding-coordination": {
+    "heading": "Protect the first milestone when a form stays incomplete",
+    "example": "A customer submits setup information but leaves the implementation owner blank. Record the missing detail and assign the follow-up, then show the project team which setup tasks can proceed and which wait on ownership.",
+    "question": "When is an onboarding step considered complete?",
+    "answer": "Use its documented acceptance criteria and confirmation from the person who owns the step."
+  },
+  "client-request-routing": {
+    "heading": "Keep one accountable owner across an escalation",
+    "example": "An account email asks about a technical problem and a commercial change. Create separate tasks with the source request linked and designate who updates the client. Track both responses without merging their decision paths.",
+    "question": "Who responds when a request changes contract terms?",
+    "answer": "The designated account or commercial owner approves the response. Routing support documents the request and its due date."
+  },
+  "contract-milestone-tracking": {
+    "heading": "Flag a proposed milestone that lacks a signed change",
+    "example": "A project email proposes a new delivery date while the signed schedule remains unchanged. Show the committed date and proposal separately and let the contract owner confirm whether the tracker should be revised.",
+    "question": "How are milestone changes documented?",
+    "answer": "Keep the approved source, effective date, affected commitments, and reviewer together in the tracker."
+  },
+  "crm-account-maintenance": {
+    "heading": "Retain an old relationship until a restructure is confirmed",
+    "example": "A customer reorganizes and a contact asks for a different parent account on correspondence. Record the requested parent and supporting note, then send affected opportunities and service agreements to the CRM owner for review.",
+    "question": "Who decides whether a parent account should change?",
+    "answer": "The CRM or account owner validates the relationship and approves the change. Support keeps the source trail."
+  },
+  "customer-feedback-administration": {
+    "heading": "Keep follow-up ownership distinct from feedback themes",
+    "example": "Several replies mention response delays, but one reports a specific unresolved request. Group the general observations while routing the individual case with its reference and next owner.",
+    "question": "How are confidential comments shared?",
+    "answer": "Follow the approved disclosure rules. Summaries can carry themes without forwarding restricted individual records."
+  },
+  "customer-qbr-preparation": {
+    "heading": "Mark the date cutoffs behind a QBR slide",
+    "example": "Usage figures were exported Monday and support figures Friday. Show each source cutoff in the review pack and note whether the figures cover the same period before comparing trends.",
+    "question": "What happens when a QBR metric is missing?",
+    "answer": "Flag the gap, name the source owner, and label any draft figure provisional until the reviewer confirms it."
+  },
+  "escalation-coordination": {
+    "heading": "Track acceptance of a high-priority handoff",
+    "example": "A client issue is sent to a specialist before a status update is due. Record the urgency criteria, evidence, customer commitment, and who acknowledged the handoff. Keep the customer update owner visible while technical work continues.",
+    "question": "When can an escalation be marked closed?",
+    "answer": "Use the client’s resolution and communication criteria. The accountable owner confirms that both were met."
+  },
+  "implementation-handoff-support": {
+    "heading": "Carry unfinished acceptance items into steady-state support",
+    "example": "A project goes live with one agreed follow-up left open. Link the acceptance notes, capture the outstanding task and due date, and confirm the support owner acknowledges it before the implementation tracker closes.",
+    "question": "Which materials should transfer at go-live?",
+    "answer": "Include the approved configuration notes, known issues, escalation contacts, outstanding decisions, and access instructions appropriate to the receiving team."
+  },
+  "renewal-administration": {
+    "heading": "Track notice dates separately from renewal approval",
+    "example": "An agreement has an upcoming notice deadline while a pricing decision remains pending. Clip the relevant date reference into the tracker and notify the account owner under the agreed process. Keep pricing approval a separate status.",
+    "question": "Who can communicate new commercial terms?",
+    "answer": "The authorized commercial owner approves and communicates terms. Renewal support tracks the deadline and prepares the factual record."
+  },
+  "upsell-opportunity-tracking": {
+    "heading": "Keep customer interest distinguishable from a commitment",
+    "example": "A customer asks about adding users without confirming timing or budget. Log the exact request and source, label the opportunity as an early signal, and give the account owner a suggested follow-up date.",
+    "question": "How does an opportunity move to a later stage?",
+    "answer": "Follow the approved stage definitions and require evidence or confirmation from the account owner."
+  }
+}

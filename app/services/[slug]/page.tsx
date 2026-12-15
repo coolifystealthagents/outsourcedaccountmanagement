@@ -1,3 +1,4 @@
+import serviceReviews from "../service-reviews.json";
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Header, Footer, CTA, JsonLd } from '../../components';
@@ -31,6 +32,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const service = getServiceDetail(slug);
   if (!service) notFound();
+  const review = serviceReviews[slug as keyof typeof serviceReviews];
   const brief = accountWorkflows[slug];
   const description = brief?.description ?? service.summary;
   const faqs = brief ? [...service.faqs, brief.faq] : service.faqs;
@@ -55,20 +57,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="service-detail-band"><div className="container"><p className="eyebrow">Working deliverables</p><h2>Artifacts your team can inspect and use</h2><div className="service-deliverables">{service.deliverables.map((item) => <article key={item}><h3>{item}</h3><p>Created from approved systems and templates, then maintained on the agreed review cadence.</p></article>)}</div></div></section>
       <section className="section"><div className="container"><p className="eyebrow">Operating workflow</p><h2>A controlled path from intake to review</h2><div className="service-workflow">{service.workflow.map((step) => <article key={step.title}><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></div></section>
       <section className="relationship"><div className="container"><p className="eyebrow">Authority boundaries</p><h2>Useful support with decisions kept in the right hands</h2><div className="service-boundaries"><article><h3>The specialist can support</h3><ul>{service.boundaries.supports.map((item) => <li key={item}>{item}</li>)}</ul></article><article><h3>Your accountable owner keeps</h3><ul>{service.boundaries.ownerKeeps.map((item) => <li key={item}>{item}</li>)}</ul></article></div></div></section>
-      {brief && (
-        <section className="service-detail-band account-example" aria-labelledby="account-example-heading">
+      <section className="service-detail-band account-example" aria-labelledby="account-example-heading">
           <div className="container">
-            <h2 id="account-example-heading">{brief.heading}</h2>
+            {brief ? <>
+              <h2 id="account-example-heading">{brief.heading}</h2>
             <p className="account-example-label">Illustrative example</p>
             <p>{brief.example}</p>
             <h3>Who owns the next decision?</h3>
             <p>{brief.handoff}</p>
             <h3>What reaches your reviewer?</h3>
-            <p>{brief.deliverable}</p>
+            <p>{brief.deliverable}</p><h3 data-service-review="">{review.heading}</h3>
+            </> : <h2 id="account-example-heading" data-service-review="">{review.heading}</h2>}<p>{review.example}</p>
           </div>
         </section>
-      )}
-      <section className="section"><div className="container service-faq account-service-faq"><p className="eyebrow">Frequently asked questions</p><h2>Planning this service</h2>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
+
+      <section className="section"><div className="container service-faq account-service-faq"><p className="eyebrow">Frequently asked questions</p><h2>Planning this service</h2>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}<details data-service-review-faq=""><summary>{review.question}</summary><p>{review.answer}</p></details></div></section>
       <section className="container related-services" aria-labelledby="related-services-title"><h2 id="related-services-title">Related account support services</h2><div className="cards">{related.map((item) => item ? <a className="card" href={`/services/${item.slug}`} key={item.slug}><h3>{item.title}</h3><p>{item.desc}</p><strong>Explore service</strong></a> : null)}</div></section>
       {brief ? (
         <section className="relationship account-service-cta account-service-contrast">
