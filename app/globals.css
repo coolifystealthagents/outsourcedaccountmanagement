@@ -432,3 +432,14 @@ html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc
 html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc-controls > div.container > p.tc-kicker{color:#7a5830!important}
 html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc-section > div.container.tc-check-grid > div > p.tc-kicker{color:#7a5830!important}
 html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc-about > div.container.tc-about-grid > div > p.tc-kicker{color:#7a5830!important}
+
+/* Leave the description available to screen readers. */
+html:root:has(link[rel="canonical"]:is([href$="outsourcedaccountmanagement.com/"],[href$="outsourcedaccountmanagement.com"])) body main figure.homepage-hero-figure > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)),
+html:root:has(link[rel="canonical"][href$="outsourcedaccountmanagement.com/research"]) body main figure.research-hero-figure > figcaption:not(:has(a,button,input,h1,h2,h3,blockquote)){position:absolute!important;inset:auto!important;width:1px!important;height:1px!important;min-height:0!important;min-width:0!important;overflow:hidden!important;clip-path:inset(50%)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important;box-shadow:none!important;pointer-events:none!important}
+html:root:has(link[rel="canonical"]:is([href$="outsourcedaccountmanagement.com/"],[href$="outsourcedaccountmanagement.com"])) body main figure.homepage-hero-figure,
+html:root:has(link[rel="canonical"][href$="outsourcedaccountmanagement.com/research"]) body main figure.research-hero-figure{border-bottom:0!important;padding-bottom:0!important}
+
+@media(min-width:960px){
+html:root:has(link[rel="canonical"]:is([href$="outsourcedaccountmanagement.com/blog"],[href$="outsourcedaccountmanagement.com/blog"],[href$="outsourcedaccountmanagement.com/blog/"])) body main DIV.cards:has(> :first-child:nth-last-child(1)){grid-template-columns:minmax(0,1fr)!important;max-width:46rem!important;margin-inline:auto!important;}
+}
+html:root:has(link[rel="canonical"]:is([href$="outsourcedaccountmanagement.com/services"],[href$="outsourcedaccountmanagement.com/services"],[href$="outsourcedaccountmanagement.com/services/"])) body main .service-index-hero-grid figure > figcaption:not(:has(a,button,h1,h2)){position:absolute!important;clip-path:inset(50%)!important;width:1px!important;height:1px!important;overflow:hidden!important;padding:0!important}
