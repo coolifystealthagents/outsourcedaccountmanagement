@@ -1,4 +1,5 @@
 import { richArticles } from '../rich-articles';
+import { ownerSheetArticles } from '../owner-sheet-articles';
 import { site } from '../data';
 
 type BlogPost = {
@@ -19,7 +20,7 @@ const readerDate = new Intl.DateTimeFormat('en-US', {
 });
 
 export function BlogCard({ post }: { post: BlogPost }) {
-  const article = richArticles[post.slug];
+  const article = richArticles[post.slug] || ownerSheetArticles[post.slug];
   const published = article?.published || post.publishedAt || post.published;
   const thumbnail = article?.heroImage || post.image || site.heroImage;
 

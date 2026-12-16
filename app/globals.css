@@ -417,3 +417,71 @@ label { display: grid; gap: 8px; margin-bottom: 15px; font-size: 13px; font-weig
 .blog-conversion-banner h3{color:var(--ink);font-size:clamp(27px,3vw,40px);line-height:1.08}
 .blog-conversion-banner .article-kicker{color:var(--coral-dark)}
 body:has(.blog-index) .blog-conversion-banner{display:none}
+
+/* Owner sheet article layout (2026-12-15) */
+.owner-sheet-page{padding:0 0 80px;background:var(--paper)}
+.owner-article{min-width:0}
+.owner-article-shell{width:min(1340px,calc(100% - 48px));margin-inline:auto}
+.owner-split-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:clamp(28px,4vw,52px);align-items:center;padding:34px 0 36px;border-bottom:1px solid var(--line)}
+.owner-hero-copy{min-width:0}
+.owner-hero-copy h1{margin:0 0 16px;font-family:var(--display);font-size:clamp(42px,4.8vw,68px);font-weight:500;line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.owner-split-hero .article-deck{margin:0 0 18px;max-width:760px;color:var(--ink-soft);font-size:18px;line-height:1.55}
+.owner-split-hero .article-meta{margin:0;color:#4f6062;font-size:13px;font-weight:600}
+.owner-hero-media{min-width:0}
+.owner-hero-image{display:block;width:100%;height:auto;aspect-ratio:1200/630;object-fit:cover;border:1px solid var(--line);border-radius:16px;background:#e9dfcf;box-shadow:0 16px 36px rgba(19,42,47,.12)}
+.owner-article-grid{display:grid;grid-template-columns:272px minmax(0,1fr);gap:40px;align-items:start;margin-top:30px}
+.owner-sidebar-rail{position:sticky;top:90px;z-index:20;align-self:start;display:flex;flex-direction:column;gap:10px;height:calc(100vh - 102px);max-height:calc(100vh - 102px);overflow-y:auto;overflow-x:hidden;padding:2px 2px 12px 0}
+.owner-toc-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.owner-sheet-toc>strong{display:block;margin-bottom:8px;color:var(--ink);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.owner-toc-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.owner-toc-list a{display:block;color:#334b50;font-size:14px;line-height:1.45;text-decoration:underline;text-underline-offset:3px}
+.owner-consult-card{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.owner-consult-card .eyebrow{margin-bottom:4px;font-size:10px}
+.owner-consult-card h2{margin:0 0 6px;font-family:var(--display);font-size:24px;font-weight:600;line-height:1.05;color:var(--ink)}
+.owner-consult-card p:not(.eyebrow){margin:0 0 10px;color:var(--muted);font-size:13px;line-height:1.5}
+.owner-sidebar-cta{display:inline-flex;width:100%;min-height:48px;align-items:center;justify-content:center;padding:12px 16px;border-radius:9px;background:#0f766e;color:#fff;font-size:14px;font-weight:700;line-height:1.1;text-align:center;text-decoration:none}
+.owner-sidebar-cta:hover{background:#0b5c57}
+.owner-main-column{min-width:0}
+.owner-article-body{max-width:860px}
+.owner-article-body [id]{scroll-margin-top:104px}
+.owner-article-body>p,.owner-article-body section>p{margin:0 0 1.15em;color:#334b50;font-size:18px;line-height:1.75}
+.owner-article-body section{margin:34px 0 0}
+.owner-article-body h2{margin:0 0 16px;font-family:var(--display);font-size:clamp(32px,3.4vw,44px);font-weight:600;line-height:1.06;color:var(--ink)}
+.owner-article-body h3{margin:0 0 8px;font-family:var(--display);font-size:25px;font-weight:600;line-height:1.15;color:var(--ink)}
+.owner-article-body .owner-inline-link{display:inline;color:#0b6b9a;font-weight:500;text-decoration:underline;text-underline-offset:3px}
+.owner-sheet-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:30px 0;padding:26px 28px;border-radius:14px;background:#0b1f33;color:#fff}
+.owner-article-body>.owner-sheet-banner:first-child{margin-top:0}
+.owner-banner-copy{min-width:0}
+.owner-sheet-banner .owner-banner-eyebrow{margin:0 0 8px;color:#f6c343;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.owner-sheet-banner h3{margin:0 0 8px;font-family:var(--display);font-size:28px;font-weight:600;line-height:1.08;color:#fff}
+.owner-sheet-banner .owner-banner-text{margin:0;color:#d7e2e6;font-size:15px;line-height:1.55}
+.owner-sheet-banner-button{flex:0 0 auto;display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:12px 22px;border:1px solid #f6c343;border-radius:9px;background:#f6c343;color:#0b1f33;font-size:14px;font-weight:800;line-height:1.1;text-decoration:none;white-space:nowrap}
+.owner-article-body .article-faq>div{padding:18px 0;border-top:1px solid var(--line)}
+.owner-article-body .article-faq>div:first-of-type{border-top:0}
+.owner-references ol{display:grid;gap:10px;margin:0;padding-left:22px;color:#4a5f61;font-size:15px;line-height:1.6}
+.owner-mobile-toc{display:none}
+@media(max-width:980px){
+  .owner-article-shell{width:calc(100% - 32px)}
+  .owner-split-hero{grid-template-columns:1fr;gap:22px;padding:24px 0 26px}
+  .owner-hero-copy h1{font-size:clamp(38px,10vw,54px)}
+  .owner-article-grid{grid-template-columns:1fr;gap:0;margin-top:18px}
+  .owner-sidebar-rail{display:none}
+  .owner-article-body{max-width:none}
+  .owner-mobile-toc{display:block;position:sticky;top:90px;z-index:55;margin:0 0 20px;border:1px solid var(--line);border-radius:10px;background:#fff;box-shadow:0 8px 18px rgba(19,42,47,.12)}
+  .owner-article-body [id]{scroll-margin-top:164px}
+  .owner-mobile-toc:not([open]) nav{display:none}
+  .owner-mobile-toc>summary{display:flex;align-items:center;justify-content:space-between;min-height:50px;padding:0 16px;list-style:none;cursor:pointer;color:var(--ink);font-size:14px;font-weight:800}
+  .owner-mobile-toc>summary::-webkit-details-marker{display:none}
+  .owner-mobile-toc>summary::after{content:'+';font-size:20px;line-height:1}
+  .owner-mobile-toc[open]>summary::after{content:'-'}
+  .owner-mobile-toc nav{padding:0 16px 14px}
+  .owner-mobile-toc-list{display:grid;gap:8px;margin:0;padding-left:20px;color:#334b50}
+  .owner-mobile-toc-list a{display:block;font-size:14px;line-height:1.45;text-decoration:underline;text-underline-offset:3px}
+  .owner-sheet-banner{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 20px}
+  .owner-sheet-banner-button{width:100%}
+  .owner-article-body>p,.owner-article-body section>p{font-size:17px;line-height:1.7}
+}
+@media(max-width:940px){
+  .owner-mobile-toc{top:151px}
+  .owner-article-body [id]{scroll-margin-top:218px}
+}

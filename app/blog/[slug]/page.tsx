@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { Header, Footer, CTA, JsonLd } from '../../components';
 import { allDailyBlogPosts as blogPosts, site } from '../../data';
 import { richArticles } from '../../rich-articles';
+import { ownerSheetArticles } from '../../owner-sheet-articles';
+import { OwnerSheetArticleView } from '../../owner-sheet-article';
 import { EditorialLayout } from '../../editorial-layout';
 import { normalizeInternalHref, seoTitle } from '../../lib/content-contracts';
 
@@ -16,6 +18,17 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) return { title: 'Article not found' };
+  const owner = ownerSheetArticles[slug];
+  if (owner) {
+    const image = owner.heroImage ? [{ url: `${base}${owner.heroImage}`, alt: owner.title }] : undefined;
+    return {
+      title: seoTitle(owner.title),
+      description: owner.description,
+      alternates: { canonical: `/blog/${slug}` },
+      openGraph: { type: 'article', title: owner.title, description: owner.description, url: `${base}/blog/${slug}`, publishedTime: owner.published, modifiedTime: owner.updated, images: image },
+      twitter: { card: 'summary_large_image', title: owner.title, description: owner.description, images: image },
+    };
+  }
   const rich = richArticles[slug];
   return {
     title: seoTitle(rich?.title || post.title),
@@ -94,6 +107,8 @@ export default async function Post({ params }: { params: Promise<{ slug: string 
   const { slug } = await params;
   const post = blogPosts.find((item) => item.slug === slug);
   if (!post) notFound();
+  const owner = ownerSheetArticles[slug];
+  if (owner) return <OwnerSheetArticleView article={owner} slug={slug} />;
   const rich = richArticles[slug];
   const url = `${base}/blog/${post.slug}`;
 

@@ -35,6 +35,13 @@ export const services = [
 
 export const blogPosts = [
   {
+    "title": "Customer Success Management",
+    "excerpt": "Explore the role, essential skills, and impact of Customer Success Managers in driving client satisfaction and business growth.",
+    "minutes": 8,
+    "publishedAt": "2026-12-15",
+    "slug": "customer-success-management"
+  },
+  {
     "title": "Map client onboarding handoffs before the first call",
     "excerpt": "A practical account-operations guide for US client account teams, focused on client onboarding with dated evidence and clear decision rights.",
     "minutes": 9,
