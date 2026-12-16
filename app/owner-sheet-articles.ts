@@ -1,4 +1,5 @@
 import customerSuccess from './customer-success-management-content.json';
+import customerOnboarding from './customer-onboarding-content.json';
 
 export type OwnerSheetBanner = {
   label: string;
@@ -31,4 +32,5 @@ export type OwnerSheetArticle = {
 
 export const ownerSheetArticles: Record<string, OwnerSheetArticle> = {
   'customer-success-management': customerSuccess as unknown as OwnerSheetArticle,
+  'customer-onboarding': customerOnboarding as unknown as OwnerSheetArticle,
 };

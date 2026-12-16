@@ -35,6 +35,13 @@ export const services = [
 
 export const blogPosts = [
   {
+    "title": "Customer Onboarding",
+    "excerpt": "A practical blog post explaining the importance of customer onboarding, sharing professional experiences, and offering guidance on selecting onboarding software.",
+    "minutes": 12,
+    "publishedAt": "2026-12-16",
+    "slug": "customer-onboarding"
+  },
+  {
     "title": "Customer Success Management",
     "excerpt": "Explore the role, essential skills, and impact of Customer Success Managers in driving client satisfaction and business growth.",
     "minutes": 8,

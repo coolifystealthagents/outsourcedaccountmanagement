@@ -1,0 +1,33 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/customer-onboarding.before.md",
+  "before_sha256": "f76b2a5d277143fe5f90b821ebbc4e4a237abfa5a7aa0e98578574212f25d931",
+  "audit_path": "publishing/humanizer/customer-onboarding.audit.md",
+  "final_sha256": "8a7168699725d24cc14aaac29734977242564ce89e54625aa0a973cdac1090a4",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Customer Onboarding",
+    "What Is Customer Onboarding and Why It Matters",
+    "Key Steps in an Effective Onboarding Process",
+    "Tools and Software for Customer Onboarding",
+    "Real-World Experiences from Customer Success Professionals",
+    "Tips for Selecting Onboarding Software",
+    "Measuring Onboarding Success",
+    "Frequently Asked Questions",
+    "What is customer onboarding software?",
+    "Do small teams need onboarding software?",
+    "What is the difference between self-serve and high-touch onboarding?",
+    "How long should customer onboarding take?",
+    "How do you measure customer onboarding success?",
+    "What should onboarding software include?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
