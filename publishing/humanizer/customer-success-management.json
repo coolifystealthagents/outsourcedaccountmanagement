@@ -1,0 +1,30 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/customer-success-management.before.md",
+  "before_sha256": "e85ca1546147f84109712cf682b2a4980019411339b5623d8cc88fb5e5cb6f03",
+  "audit_path": "publishing/humanizer/customer-success-management.audit.md",
+  "final_sha256": "3826968e9281b1be2c90f70cb5922c23e5e51296a7a81e34d4ba54e06a1e4e64",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Customer Success Management",
+    "Introduction to Customer Success Management",
+    "Key Roles and Responsibilities of a Customer Success Manager",
+    "Essential Skills for Effective Customer Success Management",
+    "How Customer Success Management Impacts Business Growth",
+    "Best Practices for Customer Success Managers",
+    "Career Path and Development Opportunities",
+    "Frequently Asked Questions",
+    "What does a Customer Success Manager do daily?",
+    "Which skills are most important for customer success?",
+    "How does customer success differ from customer support?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
