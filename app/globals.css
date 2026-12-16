@@ -417,3 +417,18 @@ label { display: grid; gap: 8px; margin-bottom: 15px; font-size: 13px; font-weig
 .blog-conversion-banner h3{color:var(--ink);font-size:clamp(27px,3vw,40px);line-height:1.08}
 .blog-conversion-banner .article-kicker{color:var(--coral-dark)}
 body:has(.blog-index) .blog-conversion-banner{display:none}
+
+
+body main .editorial-planning{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:20px;max-width:1280px;width:92%;margin:44px auto}
+body main .editorial-planning aside[data-blog-banner-slot]{position:static!important;display:flex!important;flex-flow:column;align-items:start;justify-content:space-between;gap:20px;margin:0!important;padding:26px!important;background:#fff!important;color:#192329!important;width:auto!important;border:1px solid #d1d5d6!important;border-top:4px solid rgb(242, 107, 78)!important;box-shadow:none!important;min-width:0}
+body main .editorial-planning aside[data-blog-banner-slot] :is(h2,h3,p){color:#192329!important;font-family:"DM Sans", Arial, sans-serif!important;text-transform:none!important;letter-spacing:normal!important}
+body main .editorial-planning aside[data-blog-banner-slot] :is(h2,h3){font-size:1.45rem!important;line-height:1.17!important;margin:10px 0}
+body main .editorial-planning aside[data-blog-banner-slot] p{font-size:1rem!important;line-height:1.5!important}
+body main .editorial-planning aside[data-blog-banner-slot] a.btn{background:rgb(242, 107, 78)!important;color:#121b18!important;border-radius:9px!important;font-family:"DM Sans", Arial, sans-serif!important;box-shadow:none!important;white-space:normal}
+
+
+/* Contrast for editorial labels, controls and section headings */
+html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc-section > div.container > div.tc-section-head > div > p.tc-kicker{color:#7a5830!important}
+html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc-controls > div.container > p.tc-kicker{color:#7a5830!important}
+html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc-section > div.container.tc-check-grid > div > p.tc-kicker{color:#7a5830!important}
+html:root:has(link[rel="canonical"][href$="/contact-us"]) body main > section.tc-about > div.container.tc-about-grid > div > p.tc-kicker{color:#7a5830!important}
