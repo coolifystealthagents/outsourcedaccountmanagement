@@ -1,5 +1,6 @@
 import customerSuccess from './customer-success-management-content.json';
 import customerOnboarding from './customer-onboarding-content.json';
+import crmSoftware from './software-crm-customer-relationship-management-content.json';
 
 export type OwnerSheetBanner = {
   label: string;
@@ -23,7 +24,7 @@ export type OwnerSheetArticle = {
   heroImage?: string;
   layout: 'owner-sheet';
   intro: readonly string[];
-  sections: ReadonlyArray<{ heading: string; paragraphs: readonly string[] }>;
+  sections: ReadonlyArray<{ heading: string; paragraphs: readonly string[]; table?: { caption: string; headers: readonly string[]; rows: ReadonlyArray<readonly string[]> } }>;
   banners: readonly OwnerSheetBanner[];
   faqTitle?: string;
   faqs: readonly OwnerSheetFaq[];
@@ -33,4 +34,5 @@ export type OwnerSheetArticle = {
 export const ownerSheetArticles: Record<string, OwnerSheetArticle> = {
   'customer-success-management': customerSuccess as unknown as OwnerSheetArticle,
   'customer-onboarding': customerOnboarding as unknown as OwnerSheetArticle,
+  'software-crm-customer-relationship-management': crmSoftware as unknown as OwnerSheetArticle,
 };

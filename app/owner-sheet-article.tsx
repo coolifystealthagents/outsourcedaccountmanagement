@@ -115,6 +115,13 @@ export function OwnerSheetArticleView({ article, slug }: { article: OwnerSheetAr
                 {article.sections.map((section, index) => <section key={section.heading}>
                   <h2 id={`section-${index + 1}`}>{section.heading}</h2>
                   {section.paragraphs.map((paragraph, pIndex) => <p key={`${index}-${pIndex}`}>{renderInline(paragraph, `${index}-${pIndex}`)}</p>)}
+                  {section.table && <div className="table-wrap owner-table-wrap">
+                    <table>
+                      <caption>{section.table.caption}</caption>
+                      <thead><tr>{section.table.headers.map((header, hIndex) => <th key={`${hIndex}-${header}`} scope="col">{header}</th>)}</tr></thead>
+                      <tbody>{section.table.rows.map((row, rIndex) => <tr key={`${rIndex}-${row[0]}`}>{row.map((cell, cIndex) => cIndex === 0 ? <th key={`${cIndex}-${cell}`} scope="row">{cell}</th> : <td key={`${cIndex}-${cell}`}>{cell}</td>)}</tr>)}</tbody>
+                    </table>
+                  </div>}
                   {index === 2 && midBanner && <ArticleBanner banner={midBanner} />}
                 </section>)}
 

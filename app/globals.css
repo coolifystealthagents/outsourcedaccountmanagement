@@ -459,6 +459,12 @@ body:has(.blog-index) .blog-conversion-banner{display:none}
 .owner-article-body .article-faq>div{padding:18px 0;border-top:1px solid var(--line)}
 .owner-article-body .article-faq>div:first-of-type{border-top:0}
 .owner-references ol{display:grid;gap:10px;margin:0;padding-left:22px;color:#4a5f61;font-size:15px;line-height:1.6}
+.owner-article-body .owner-table-wrap{margin:24px 0 26px;background:#fff;border-radius:12px;border:1px solid var(--line)}
+.owner-article-body .owner-table-wrap table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed}
+.owner-article-body .owner-table-wrap caption{caption-side:top;padding:14px 16px;text-align:left;font-weight:700;color:var(--ink);background:#e7f1eb}
+.owner-article-body .owner-table-wrap th,.owner-article-body .owner-table-wrap td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px;line-height:1.45;overflow-wrap:anywhere}
+.owner-article-body .owner-table-wrap thead th{color:#fff;background:var(--ink);font-weight:700}
+.owner-article-body .owner-table-wrap tbody th{width:22%;color:var(--ink);background:#faf6ee;font-weight:700}
 .owner-mobile-toc{display:none}
 @media(max-width:980px){
   .owner-article-shell{width:calc(100% - 32px)}
@@ -480,6 +486,8 @@ body:has(.blog-index) .blog-conversion-banner{display:none}
   .owner-sheet-banner{flex-direction:column;align-items:flex-start;gap:16px;padding:22px 20px}
   .owner-sheet-banner-button{width:100%}
   .owner-article-body>p,.owner-article-body section>p{font-size:17px;line-height:1.7}
+  .owner-article-body .owner-table-wrap{overflow-x:auto}
+  .owner-article-body .owner-table-wrap table{min-width:620px}
 }
 @media(max-width:940px){
   .owner-mobile-toc{top:151px}

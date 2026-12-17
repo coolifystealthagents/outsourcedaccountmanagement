@@ -1,0 +1,33 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/software-crm-customer-relationship-management.before.md",
+  "before_sha256": "05dd4485df509f1577bd1e4ea1810bdb97e8c5c26a87a2b734c48dcb2c2232d6",
+  "audit_path": "publishing/humanizer/software-crm-customer-relationship-management.audit.md",
+  "final_sha256": "4c87d9bec0d3ca99579ba155269c169310e369dd517a18f33bc47a98e3ee831d",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Software CRM Customer Relationship Management",
+    "Introduction to CRM and Its Business Value",
+    "Overview of Leading CRM Software Companies Worldwide",
+    "Key Features to Look for in CRM Software",
+    "How CRM Software Improves Customer Relationships",
+    "Trends Shaping the Future of CRM Technology",
+    "Choosing the Right CRM for Your Business",
+    "Frequently Asked Questions",
+    "What does CRM stand for?",
+    "What is software CRM customer relationship management?",
+    "Is CRM software only for sales teams?",
+    "How much does CRM software cost?",
+    "How long does CRM setup take?",
+    "How do I choose the best CRM platform?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}

@@ -35,6 +35,13 @@ export const services = [
 
 export const blogPosts = [
   {
+    "title": "Software CRM Customer Relationship Management",
+    "excerpt": "An informative blog post covering the fundamentals of CRM software, profiling leading companies, and guiding businesses on selecting the best CRM solutions.",
+    "minutes": 7,
+    "publishedAt": "2026-12-17",
+    "slug": "software-crm-customer-relationship-management"
+  },
+  {
     "title": "Customer Onboarding",
     "excerpt": "A practical blog post explaining the importance of customer onboarding, sharing professional experiences, and offering guidance on selecting onboarding software.",
     "minutes": 12,
