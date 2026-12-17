@@ -2,9 +2,9 @@
   "policy": "plain-language-humanizer-2026-12-08",
   "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
   "before_path": "publishing/humanizer/software-crm-customer-relationship-management.before.md",
-  "before_sha256": "05dd4485df509f1577bd1e4ea1810bdb97e8c5c26a87a2b734c48dcb2c2232d6",
+  "before_sha256": "4c87d9bec0d3ca99579ba155269c169310e369dd517a18f33bc47a98e3ee831d",
   "audit_path": "publishing/humanizer/software-crm-customer-relationship-management.audit.md",
-  "final_sha256": "4c87d9bec0d3ca99579ba155269c169310e369dd517a18f33bc47a98e3ee831d",
+  "final_sha256": "a60b5aac4277ee5dfb92b060f23688e9e399d5e67d5bb5660629af40b3c892ec",
   "passes": [
     "humanize",
     "audit",
