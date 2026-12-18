@@ -1,7 +1,9 @@
 import serviceReviews from "../service-reviews.json";
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Header, Footer, CTA, JsonLd } from '../../components';
+import { Header, Footer, JsonLd } from '../../components';
+import Image from 'next/image';
+import { accountEditorial } from '../account-editorial';
 import { services, site } from '../../data';
 import { getServiceDetail, serviceDetails } from '../../service-content';
 import { accountWorkflows } from '../account-workflows';
@@ -35,54 +37,176 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const review = serviceReviews[slug as keyof typeof serviceReviews];
   const brief = accountWorkflows[slug];
   const description = brief?.description ?? service.summary;
-  const faqs = brief ? [...service.faqs, brief.faq] : service.faqs;
+  const editorial = accountEditorial[slug];
+  const faqs = [...service.faqs, ...(brief ? [brief.faq] : []), editorial.faq, { question: review.question, answer: review.answer }];
   const url = `${base}/services/${service.slug}`;
   const related = service.related.map((item) => services.find((candidate) => candidate.slug === item)).filter(Boolean);
   const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((faq) => ({ '@type': 'Question', name: faq.question, acceptedAnswer: { '@type': 'Answer', text: faq.answer } })) };
 
   return <>
     <Header />
-    <main id="main-content" tabIndex={-1}>
+    <main id="main-content" className="account-service-page" tabIndex={-1}>
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Service', name: service.title, description, url, areaServed: 'Philippines', provider: { '@type': 'Organization', name: site.brand, url: base } }} />
       <JsonLd data={faqSchema} />
-      <section className="service-hero account-service-contrast"><div className="container service-detail-hero">
-        <div><p className="eyebrow">Philippines-based account support</p><h1>{service.title}</h1><p className="lead">{description}</p><a className="btn primary" href="/contact-us">{brief?.cta ?? "Discuss this service"}</a></div>
-        <figure><img src={service.heroImage} width="900" height="700" alt={`${service.title} account workflow`} /><figcaption>Document the source, owner, and review point for every recurring task.</figcaption></figure>
-      </div></section>
-      {service.slug === 'account-health-monitoring' && <section className="health-preview container" aria-labelledby="health-preview-title"><div className="health-preview-intro"><p className="eyebrow">The weekly account view</p><h2 id="health-preview-title">A signal is useful when the owner can check its source.</h2><p>Monitoring begins with dated facts and a clear exception path. The account owner interprets context and decides what happens next.</p></div><div className="health-signal-board" aria-label="Example account health review fields"><div className="signal-board-top"><span>Account review / example fields</span><strong>Weekly</strong></div><div><span>Last client contact</span><strong>Date + source</strong></div><div><span>Open commitments</span><strong>Owner + due date</strong></div><div><span>Service concerns</span><strong>Evidence + status</strong></div><div><span>Decision needed</span><strong>Named account owner</strong></div></div></section>}
-      <section className="section"><div className="container service-detail-layout">
-        <div><p className="eyebrow">Practical outcomes</p><h2>What this support is designed to improve</h2><p>Start with a documented source of truth, limited permissions, and a named reviewer. The specialist handles recurring coordination while accountable owners retain judgment and authority.</p></div>
-        <ul className="service-outcomes">{service.outcomes.map((item) => <li key={item}>{item}</li>)}</ul>
-      </div></section>
-      <section className="service-detail-band"><div className="container"><p className="eyebrow">Working deliverables</p><h2>Artifacts your team can inspect and use</h2><div className="service-deliverables">{service.deliverables.map((item) => <article key={item}><h3>{item}</h3><p>Created from approved systems and templates, then maintained on the agreed review cadence.</p></article>)}</div></div></section>
-      <section className="section"><div className="container"><p className="eyebrow">Operating workflow</p><h2>A controlled path from intake to review</h2><div className="service-workflow">{service.workflow.map((step) => <article key={step.title}><h3>{step.title}</h3><p>{step.body}</p></article>)}</div></div></section>
-      <section className="relationship"><div className="container"><p className="eyebrow">Authority boundaries</p><h2>Useful support with decisions kept in the right hands</h2><div className="service-boundaries"><article><h3>The specialist can support</h3><ul>{service.boundaries.supports.map((item) => <li key={item}>{item}</li>)}</ul></article><article><h3>Your accountable owner keeps</h3><ul>{service.boundaries.ownerKeeps.map((item) => <li key={item}>{item}</li>)}</ul></article></div></div></section>
-      <section className="service-detail-band account-example" aria-labelledby="account-example-heading">
-          <div className="container">
-            {brief ? <>
-              <h2 id="account-example-heading">{brief.heading}</h2>
-            <p className="account-example-label">Illustrative example</p>
-            <p>{brief.example}</p>
-            <h3>Who owns the next decision?</h3>
-            <p>{brief.handoff}</p>
-            <h3>What reaches your reviewer?</h3>
-            <p>{brief.deliverable}</p><h3 data-service-review="">{review.heading}</h3>
-            </> : <h2 id="account-example-heading" data-service-review="">{review.heading}</h2>}<p>{review.example}</p>
-          </div>
-        </section>
 
-      <section className="section"><div className="container service-faq account-service-faq"><p className="eyebrow">Frequently asked questions</p><h2>Planning this service</h2>{faqs.map((faq) => <details key={faq.question}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}<details data-service-review-faq=""><summary>{review.question}</summary><p>{review.answer}</p></details></div></section>
-      <section className="container related-services" aria-labelledby="related-services-title"><h2 id="related-services-title">Related account support services</h2><div className="cards">{related.map((item) => item ? <a className="card" href={`/services/${item.slug}`} key={item.slug}><h3>{item.title}</h3><p>{item.desc}</p><strong>Explore service</strong></a> : null)}</div></section>
-      {brief ? (
-        <section className="relationship account-service-cta account-service-contrast">
-          <div className="container">
-            <h2>Bring one account and its current workflow.</h2>
-            <p>Share the source records and the step where the account owner needs a clearer handoff.</p>
-            <a className="btn primary" href="/contact-us">{brief.cta}</a>
+      <section className="account-editorial-hero account-service-contrast">
+        <div className="container account-hero-grid">
+          <div className="account-hero-copy">
+            <a className="account-back" href="/services">← All account management services</a>
+            <h1>{service.title}</h1>
+            <p className="account-lead">{description}</p>
+            <div className="account-actions">
+              <a className="btn primary" href="/contact-us">{brief?.cta ?? 'Discuss this service'}</a>
+              <a className="account-secondary" href="#scope">Explore the scope <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-        </section>
-      ) : <div className="container"><CTA /></div>}
+          <Image className="account-hero-photo" src={service.heroImage} width={900} height={600} alt={editorial.photoAlt} priority sizes="(max-width: 820px) 92vw, 48vw" />
+        </div>
+      </section>
+
+      <nav className="account-section-nav" aria-label="On this page">
+        <div className="container">
+          <a href="#overview">Overview</a><a href="#scope">Scope</a><a href="#outcomes">Outcomes</a>
+          <a href="#workflow">Workflow</a><a href="#tools">Tools &amp; fit</a><a href="#example">Example</a><a href="#faq">FAQ</a>
+        </div>
+      </nav>
+
+      <section className="account-section" id="overview">
+        <div className="container account-overview">
+          <h2>{editorial.heading}</h2>
+          <div className="account-prose">{editorial.overview.map(p => <p key={p}>{p}</p>)}</div>
+        </div>
+      </section>
+
+      <section className="account-section account-scope" id="scope">
+        <div className="container account-feature">
+          <figure className="account-feature-figure">
+            <Image src={`/service-photography/workflows/${slug}.webp`} width={1200} height={800} alt={workflowPhotoAlts[slug]} sizes="(max-width: 820px) 92vw, 48vw" />
+            <figcaption>Illustrative workplace scene</figcaption>
+          </figure>
+          <div className="account-feature-copy">
+            <h2>What your team can delegate</h2>
+            <ul className="account-responsibilities">
+              {editorial.tasks.map(task => <li key={task.title}>
+                <CheckIcon /><div><h3>{task.title}</h3><p>{task.detail}</p></div>
+              </li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="account-section" id="outcomes">
+        <div className="container">
+          <div className="account-section-heading"><h2>Common challenges and how support helps</h2></div>
+          <div className="account-challenges">
+            {editorial.challenges.map(challenge => <article key={challenge.title}><h3>{challenge.title}</h3><p>{challenge.detail}</p></article>)}
+          </div>
+          <div className="account-output-grid">
+            <div><h3>Benefits for account teams</h3><ul className="account-checklist">{service.outcomes.map(item => <li key={item}><CheckIcon />{item}</li>)}</ul></div>
+            <div><h3>Outputs your team can review</h3><ul className="account-checklist">{service.deliverables.map(item => <li key={item}><CheckIcon />{item}</li>)}</ul></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="account-section account-process" id="workflow">
+        <div className="container">
+          <div className="account-section-heading"><h2>How the outsourced workflow works</h2></div>
+          <div className="account-process-grid">
+            {service.workflow.map(step => <article key={step.title}><FlowIcon /><h3>{step.title}</h3><p>{step.body}</p></article>)}
+          </div>
+          <div className="account-preparation"><h3>What we need to begin</h3><p>{editorial.preparation}</p></div>
+        </div>
+      </section>
+
+      <section className="account-section" id="tools">
+        <div className="container account-fit-grid">
+          <div>
+            <h2>Tools and working environment</h2>
+            <p>These are examples of systems and workflows to discuss during intake. Confirm access, configuration and experience when scoping the role.</p>
+            <ul className="account-checklist">{editorial.tools.map(item => <li key={item}><CheckIcon />{item}</li>)}</ul>
+          </div>
+          <div>
+            <h2>Who this service can help</h2>
+            <ul className="account-checklist">{editorial.audiences.map(item => <li key={item}><CheckIcon />{item}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="account-section account-boundaries">
+        <div className="container">
+          <h2>Human decision boundaries</h2>
+          <div className="account-output-grid">
+            <div><h3>The specialist can support</h3><ul className="account-checklist">{service.boundaries.supports.map(item => <li key={item}><CheckIcon />{item}</li>)}</ul></div>
+            <div><h3>Your accountable owner keeps</h3><ul className="account-checklist">{service.boundaries.ownerKeeps.map(item => <li key={item}><CheckIcon />{item}</li>)}</ul></div>
+          </div>
+          <div className="account-quality">
+            <h3>Quality checks</h3>
+            <ul className="account-checklist">{editorial.checks.map(item => <li key={item}><CheckIcon />{item}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="account-section" id="example">
+        <div className="container account-example-layout">
+          <div>
+            <p className="account-label">Illustrative example</p>
+            {brief ? <><h2>{brief.heading}</h2><p>{brief.example}</p><h3>Who owns the next decision?</h3><p>{brief.handoff}</p></> : <><h2 data-service-review="">{review.heading}</h2><p>{review.example}</p></>}
+          </div>
+          <aside className="account-example-note">
+            {brief ? <><h3>What reaches your reviewer?</h3><p>{brief.deliverable}</p><h3 data-service-review="">{review.heading}</h3><p>{review.example}</p></> : <><h3>A record your team can inspect</h3>{service.slug === 'account-health-monitoring' ? <dl className="account-sample-fields"><div><dt>Last client contact</dt><dd>Date and source</dd></div><div><dt>Open commitments</dt><dd>Owner and due date</dd></div><div><dt>Service concerns</dt><dd>Evidence and status</dd></div><div><dt>Decision needed</dt><dd>Named account owner</dd></div></dl> : <ul className="account-checklist">{service.deliverables.slice(0, 3).map(item => <li key={item}><CheckIcon />{item}</li>)}</ul>}</>}
+          </aside>
+        </div>
+      </section>
+
+      <section className="account-section account-faq" id="faq">
+        <div className="container account-faq-inner">
+          <h2>Frequently asked questions</h2>
+          {faqs.map(faq => <details key={faq.question} data-service-review-faq={faq.question === review.question ? '' : undefined}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+        </div>
+      </section>
+
+      <section className="account-section" id="related">
+        <div className="container">
+          <h2>Related account support services</h2>
+          <div className="account-related">
+            {related.map(item => item ? <a href={`/services/${item.slug}`} key={item.slug}><div><h3>{item.title}</h3><p>{item.desc}</p></div><span aria-hidden="true">↗</span></a> : null)}
+          </div>
+        </div>
+      </section>
+
+      <section className="account-section account-final account-service-contrast">
+        <div className="container account-final-inner">
+          <div><h2>Plan your {service.title.toLowerCase()} workflow.</h2><p>Share your current workload and priorities during a free discovery call to define the scope and review process.</p></div>
+          <a className="btn primary" href="/contact-us">Book a free discovery call</a>
+        </div>
+      </section>
     </main>
     <Footer />
   </>;
 }
+
+function CheckIcon() {
+  return <svg className="account-check-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><path d="m7.5 12 3 3 6-6"/></svg>;
+}
+
+function FlowIcon() {
+  return <svg className="account-flow-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 8h13m-13 8h20M6 24h13m4-12 4 4-4 4"/><circle cx="6" cy="8" r="2"/><circle cx="6" cy="24" r="2"/></svg>;
+}
+
+const workflowPhotoAlts: Record<string, string> = {
+  'client-onboarding-coordination': 'Colleagues reviewing a client intake checklist at a meeting desk',
+  'account-health-monitoring': 'Account support colleagues examining a status record at a laptop',
+  'renewal-administration': 'Professional comparing renewal paperwork and calendar dates at a desk',
+  'customer-qbr-preparation': 'Business support colleagues arranging printed charts and presentation notes',
+  'crm-account-maintenance': 'Professional checking account records on two computer screens',
+  'client-request-routing': 'Support coordinator wearing a headset at an office workstation',
+  'upsell-opportunity-tracking': 'Account coordinators reviewing client meeting notes together',
+  'account-reporting': 'Reporting specialist comparing spreadsheet information and a printed report',
+  'contract-milestone-tracking': 'Administrative colleagues comparing a document and schedule',
+  'customer-feedback-administration': 'Customer support specialist making notes beside a screen',
+  'implementation-handoff-support': 'Project coordinator sharing transition notes with an operations colleague',
+  'escalation-coordination': 'Support colleagues reviewing an issue at a shared workstation',
+  'client-account-access-management-virtual-assistant': 'Administrators reviewing an account access request',
+  'client-account-data-migration-support': 'Technical operations colleagues comparing spreadsheet records',
+  'channel-partner-onboarding-services': 'Account coordinator at a workstation with onboarding notes',
+};
