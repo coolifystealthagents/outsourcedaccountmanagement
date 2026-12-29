@@ -1,0 +1,31 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/account-planning-in-salesforce.before.md",
+  "before_sha256": "4779bf9d89ee34a75611c4b1594fa908aed4a6d666a80965a745e510b7af785e",
+  "audit_path": "publishing/humanizer/account-planning-in-salesforce.audit.md",
+  "final_sha256": "5945d4d1cf69e57f525266fb0982f0dc7d15ca5c777fbad774c44b1c05911547",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Account Planning in Salesforce",
+    "Introduction to Account Planning in Salesforce",
+    "Step-by-Step Guide to Building Account Plans",
+    "Using the Account Plan KPI Dashboard",
+    "Tips for Effective Account Management in Salesforce",
+    "Common Challenges and Solutions",
+    "Conclusion and Next Steps",
+    "Frequently Asked Questions",
+    "What is account planning in Salesforce?",
+    "Is there a built-in account plan KPI dashboard in Salesforce?",
+    "Who should own an account plan?",
+    "How often should a team review an account plan?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}

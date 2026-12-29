@@ -35,6 +35,13 @@ export const services = [
 
 export const blogPosts = [
   {
+    "title": "Account Planning in Salesforce",
+    "excerpt": "Explore account planning in salesforce with practical steps, examples, and checks for deciding how to apply it to your workflow.",
+    "minutes": 5,
+    "publishedAt": "2026-12-29",
+    "slug": "account-planning-in-salesforce"
+  },
+  {
     "title": "Software CRM Customer Relationship Management",
     "excerpt": "An informative blog post covering the fundamentals of CRM software, profiling leading companies, and guiding businesses on selecting the best CRM solutions.",
     "minutes": 7,
