@@ -2,6 +2,7 @@ import customerSuccess from './customer-success-management-content.json';
 import customerOnboarding from './customer-onboarding-content.json';
 import crmSoftware from './software-crm-customer-relationship-management-content.json';
 import accountPlanningSalesforce from './account-planning-in-salesforce-content.json';
+import customerSuccessCoordinator from './customer-success-coordinator-content.json';
 
 export type OwnerSheetBanner = {
   label: string;
@@ -37,4 +38,5 @@ export const ownerSheetArticles: Record<string, OwnerSheetArticle> = {
   'customer-onboarding': customerOnboarding as unknown as OwnerSheetArticle,
   'software-crm-customer-relationship-management': crmSoftware as unknown as OwnerSheetArticle,
   'account-planning-in-salesforce': accountPlanningSalesforce as unknown as OwnerSheetArticle,
+  'customer-success-coordinator': customerSuccessCoordinator as unknown as OwnerSheetArticle,
 };

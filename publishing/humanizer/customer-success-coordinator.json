@@ -1,0 +1,32 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/customer-success-coordinator.before.md",
+  "before_sha256": "776ac1dcd53cdfd350f55ec12a024303f838383c5955e1c8e719f6567c842ccc",
+  "audit_path": "publishing/humanizer/customer-success-coordinator.audit.md",
+  "final_sha256": "a77c070e264dec50725018800057b28edaf10c84fd909ec1b5030975a5a59e72",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Customer Success Coordinator",
+    "What a Customer Success Coordinator Does",
+    "Skills and Qualifications Needed",
+    "Job Opportunities in Raleigh-Durham and Baltimore",
+    "Trends in Remote Customer Success Coordinator Positions",
+    "Career Growth and Development Tips",
+    "Resources for Job Seekers",
+    "Frequently Asked Questions",
+    "What does a customer success coordinator do?",
+    "Do you need a degree to be a customer success coordinator?",
+    "Can customer success coordinators work from home?",
+    "How is this role different from a customer success manager?",
+    "What should I show on my resume?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}

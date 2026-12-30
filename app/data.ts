@@ -35,6 +35,13 @@ export const services = [
 
 export const blogPosts = [
   {
+    "title": "Customer Success Coordinator",
+    "excerpt": "A career-focused blog post exploring the role of customer success coordinators, highlighting job markets, remote work trends, and guidance for aspiring professionals.",
+    "minutes": 5,
+    "publishedAt": "2026-12-30",
+    "slug": "customer-success-coordinator"
+  },
+  {
     "title": "Account Planning in Salesforce",
     "excerpt": "Explore account planning in salesforce with practical steps, examples, and checks for deciding how to apply it to your workflow.",
     "minutes": 5,
