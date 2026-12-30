@@ -1,3 +1,4 @@
+import { sectionPhoto } from "../../../section-photos";
 import serviceReviews from "../service-reviews.json";
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -34,6 +35,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const service = getServiceDetail(slug);
   if (!service) notFound();
+  const bodyPhoto = sectionPhoto(slug, 0);
   const review = serviceReviews[slug as keyof typeof serviceReviews];
   const brief = accountWorkflows[slug];
   const description = brief?.description ?? service.summary;
@@ -81,7 +83,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <section className="account-section account-scope" id="scope">
         <div className="container account-feature">
           <figure className="account-feature-figure">
-            <Image src={`/service-photography/workflows/${slug}.webp`} width={1200} height={800} alt={workflowPhotoAlts[slug]} sizes="(max-width: 820px) 92vw, 48vw" />
+            <Image src={bodyPhoto.src} alt={bodyPhoto.alt} width={2048} height={1374} sizes="(max-width: 820px) 92vw, 48vw" />
             <figcaption>Illustrative workplace scene</figcaption>
           </figure>
           <div className="account-feature-copy">
@@ -192,21 +194,3 @@ function CheckIcon() {
 function FlowIcon() {
   return <svg className="account-flow-icon" aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M6 8h13m-13 8h20M6 24h13m4-12 4 4-4 4"/><circle cx="6" cy="8" r="2"/><circle cx="6" cy="24" r="2"/></svg>;
 }
-
-const workflowPhotoAlts: Record<string, string> = {
-  'client-onboarding-coordination': 'Colleagues reviewing a client intake checklist at a meeting desk',
-  'account-health-monitoring': 'Account support colleagues examining a status record at a laptop',
-  'renewal-administration': 'Professional comparing renewal paperwork and calendar dates at a desk',
-  'customer-qbr-preparation': 'Business support colleagues arranging printed charts and presentation notes',
-  'crm-account-maintenance': 'Professional checking account records on two computer screens',
-  'client-request-routing': 'Support coordinator wearing a headset at an office workstation',
-  'upsell-opportunity-tracking': 'Account coordinators reviewing client meeting notes together',
-  'account-reporting': 'Reporting specialist comparing spreadsheet information and a printed report',
-  'contract-milestone-tracking': 'Administrative colleagues comparing a document and schedule',
-  'customer-feedback-administration': 'Customer support specialist making notes beside a screen',
-  'implementation-handoff-support': 'Project coordinator sharing transition notes with an operations colleague',
-  'escalation-coordination': 'Support colleagues reviewing an issue at a shared workstation',
-  'client-account-access-management-virtual-assistant': 'Administrators reviewing an account access request',
-  'client-account-data-migration-support': 'Technical operations colleagues comparing spreadsheet records',
-  'channel-partner-onboarding-services': 'Account coordinator at a workstation with onboarding notes',
-};

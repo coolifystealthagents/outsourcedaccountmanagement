@@ -74,7 +74,7 @@ export default function Home() {
       </section>
 
       <section className="container desk-feature" aria-labelledby="desk-feature-title">
-        <div className="desk-feature-visual"><img src="/blog-heroes/2026-08-21-portfolio-attention-budget.png" width="1200" height="675" alt="Account planning board with dates, records, and review notes" loading="lazy" /></div>
+        <div className="desk-feature-visual"><img src="/section-images/M-RECORDS-002.webp" width="2048" height="1374" alt="Assistant reviewing business records" loading="lazy" /></div>
         <div><p className="eyebrow">A clearer view of the week</p><h2 id="desk-feature-title">See the next client action before it slips.</h2><p>A useful account desk makes the work visible: what changed, who owns the follow-up, what needs approval, and when the next review happens.</p><a className="text-link" href="/services/account-health-monitoring">Explore account health monitoring <span aria-hidden="true">↗</span></a></div>
       </section>
 
