@@ -1,0 +1,31 @@
+{
+  "policy": "plain-language-humanizer-2026-12-08",
+  "skill_commit": "a32f24407364c74c812b43c15926d638bee1e072",
+  "before_path": "publishing/humanizer/customer-onboarding-specialist.before.md",
+  "before_sha256": "e4b7e43eb6a79fb80dc4e4bdd6835c519e458ffac1319c1e4a7895520a5f4050",
+  "audit_path": "publishing/humanizer/customer-onboarding-specialist.audit.md",
+  "final_sha256": "76157de7aceb44b67b610a7613fa63a45c6addd31d7d1f04e8d3fcdc68fb1e60",
+  "passes": [
+    "humanize",
+    "audit",
+    "final_fix"
+  ],
+  "reviewed_sections": [
+    "Customer Onboarding Specialist",
+    "Introduction to Customer Onboarding Specialists",
+    "Key Responsibilities and Skills",
+    "Best Practices in Customer Onboarding",
+    "Tools and Technologies Used",
+    "Case Study: Effective Onboarding in Practice",
+    "Measuring Success in Customer Onboarding",
+    "Frequently Asked Questions",
+    "What qualifications are essential for a customer onboarding specialist?",
+    "How does effective onboarding impact customer retention?",
+    "What are common challenges faced during onboarding?",
+    "How long should onboarding take?",
+    "References"
+  ],
+  "unreviewed_sections": [],
+  "plain_language_review": true,
+  "facts_preserved": true
+}
